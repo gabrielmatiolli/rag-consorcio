@@ -1,0 +1,918 @@
+{
+  "summary": {
+    "citation_hit": 0.8148148148148148,
+    "citation_precision": 0.7407407407407407,
+    "false_not_covered": 0.14814814814814814,
+    "abstention": 0.5,
+    "input_tokens": 44405,
+    "output_tokens": 2657,
+    "invalid_citations": 0,
+    "provider": "ollama",
+    "model": "qwen2.5:7b"
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "question": "Quem fiscaliza as administradoras de consórcio?",
+      "expected": [
+        "lei-11795:art-6",
+        "lei-11795:art-7"
+      ],
+      "cited": [
+        "lei-11795:art-6",
+        "lei-11795:art-7"
+      ],
+      "answer": {
+        "text": "[2] [3]\n\nO Banco Central do Brasil é responsável pela normatização, coordenação, supervisão, fiscalização e controle das atividades do sistema de consórcios. Compete ao Banco Central do Brasil fiscalizar as operações de consócio, as administradoras de consócio e os atos dos respectivos administradores, aplicando as sanções quando necessário.",
+        "citations": [
+          {
+            "title": "Lei nº 11.795/2008, art. 6",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art6",
+            "cited_text": "Art. 6. A normatização, coordenação, supervisão, fiscalização e controle das atividades do sistema de consórcios serão realizados pelo Banco Central do Brasil."
+          },
+          {
+            "title": "Lei nº 11.795/2008, art. 7",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art7",
+            "cited_text": "Art. 7. Compete ao Banco Central do Brasil:\nI – conceder autorização para funcionamento, transferência do controle societário e reorganização da sociedade e cancelar a autorização para funcionar das a"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1456,
+          "output_tokens": 84,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q02",
+      "question": "O que é um consórcio, segundo a lei?",
+      "expected": [
+        "lei-11795:art-2"
+      ],
+      "cited": [
+        "lei-11795:art-2"
+      ],
+      "answer": {
+        "text": "[1] Um consórcio é a reunião de pessoas naturais e jurídicas em grupo, com prazo de duração e número de cotas previamente determinados, promovida por administradora de consórcio, com a finalidade de propiciar a seus integrantes, de forma isonômica, a aquisição de bens ou serviços, por meio de autofinanciamento.",
+        "citations": [
+          {
+            "title": "Lei nº 11.795/2008, art. 2",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art2",
+            "cited_text": "Art. 2. Consórcio é a reunião de pessoas naturais e jurídicas em grupo, com prazo de duração e número de cotas previamente determinados, promovida por administradora de consórcio, com a finalidade de "
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 931,
+          "output_tokens": 93,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q03",
+      "question": "Posso passar minha cota de consórcio para outra pessoa?",
+      "expected": [
+        "lei-11795:art-13"
+      ],
+      "cited": [
+        "lei-11795:art-13"
+      ],
+      "answer": {
+        "text": "[2] Os direitos e obrigações decorrentes do contrato de participação em grupo de consócio, por adesão, poderão ser transferidos a terceiros, mediante prévia anuência da administradora. No entanto, os trechos não especificam se essa transferência pode ser feita sem a anuência da administradora ou se há restrições para transferir para outra pessoa.\n\n[2] Portanto, você pode transferir sua cota de consórcio para outra pessoa, mas é necessário obter a anuência prévia da administradora de consórcio.",
+        "citations": [
+          {
+            "title": "Lei nº 11.795/2008, art. 13",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art13",
+            "cited_text": "Art. 13. Os direitos e obrigações decorrentes do contrato de participação em grupo de consórcio, por adesão, poderão ser transferidos a terceiros, mediante prévia anuência da administradora."
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1240,
+          "output_tokens": 131,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q04",
+      "question": "Quantas cotas uma mesma pessoa pode ter no mesmo grupo?",
+      "expected": [
+        "res-bcb-285:art-9",
+        "lei-11795:art-15"
+      ],
+      "cited": [
+        "res-bcb-285:art-9"
+      ],
+      "answer": {
+        "text": "[1] De acordo com o artigo 9 da Resolução BCB nº 285/2023, uma mesma pessoa pode ter até 10% do número total de cotas ativas no mesmo grupo de consórcio, considerando suas aquisições e as do cônjuge ou companheiro.\n\nOs outros trechos não abordam diretamente a quantidade máxima de cotas que uma mesma pessoa pode ter em um mesmo grupo.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 9",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art9",
+            "cited_text": "Art. 9. O percentual de cotas de um mesmo consorciado em cada grupo de consórcio em relação ao número de cotas ativas do respectivo grupo, na data da venda da cota , fica limitado a 10% (dez por cento"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1118,
+          "output_tokens": 100,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q05",
+      "question": "Se eu desistir do consórcio, recebo de volta o que já paguei?",
+      "expected": [
+        "lei-11795:art-30",
+        "res-bcb-285:art-32"
+      ],
+      "cited": [
+        "res-bcb-285:art-30"
+      ],
+      "answer": {
+        "text": "[1] Os trechos não respondem diretamente à pergunta sobre a restituição do valor pago se o consorciado desistir do consórcio. No entanto, o art. 30 da Resolução BCB nº 285/2023, em seu inciso III, menciona a restituição do valor recolhido a maior se o consorciado já tiver pago importância total superior ao do novo bem, conjunto de bens, serviço ou conjunto de serviços objeto do contrato.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 30",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art30",
+            "cited_text": "(continuação do art. 30)\nII - se na data da assembleia geral extraordinária o consorciado já tiver pagado importância total igual ou superior ao do novo bem, conjunto de bens, serviço ou conjunto de s"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1995,
+          "output_tokens": 117,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": true,
+      "citation_hit": false,
+      "citation_precision": 0.0
+    },
+    {
+      "id": "q06",
+      "question": "Quando o grupo de consórcio passa a existir oficialmente?",
+      "expected": [
+        "lei-11795:art-16"
+      ],
+      "cited": [
+        "lei-11795:art-16"
+      ],
+      "answer": {
+        "text": "[2] O grupo de consórcio passa a existir oficialmente com a realização da primeira assembléia, que será designada pela administradora de consórcio quando houver adesões em número e condições suficientes para assegurar a viabilidade econômico-financeira do empreendimento.",
+        "citations": [
+          {
+            "title": "Lei nº 11.795/2008, art. 16",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art16",
+            "cited_text": "Art. 16. Considera-se constituído o grupo de consórcio com a realização da primeira assembléia, que será designada pela administradora de consórcio quando houver adesões em número e condições suficien"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1186,
+          "output_tokens": 72,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q07",
+      "question": "Quantos consorciados representam o grupo perante a administradora?",
+      "expected": [
+        "lei-11795:art-17"
+      ],
+      "cited": [
+        "lei-11795:art-17"
+      ],
+      "answer": {
+        "text": "[1] De acordo com o artigo 17 da Lei nº 11.795/2008, o grupo deve escolher até 3 (três) consorciados para representá-lo perante a administradora. Esses representantes terão a função de acompanhar a regularidade da gestão da administradora, com mandato igual à duração do grupo, podendo ser substituídos por decisão da maioria dos consorciados em assembléia geral.",
+        "citations": [
+          {
+            "title": "Lei nº 11.795/2008, art. 17",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art17",
+            "cited_text": "Art. 17. O grupo deve escolher, na primeira assembléia geral ordinária, até 3 (três) consorciados, que o representarão perante a administradora com a finalidade de acompanhar a regularidade de sua ges"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1814,
+          "output_tokens": 109,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q08",
+      "question": "Quem pode convocar uma assembleia extraordinária?",
+      "expected": [
+        "lei-11795:art-19"
+      ],
+      "cited": [
+        "lei-11795:art-19"
+      ],
+      "answer": {
+        "text": "[1] A assembleia geral extraordinária pode ser convocada pela administradora de consórcio, por iniciativa própria ou por solicitação de 30% dos consorciados ativos do grupo.\n\n[1] Portanto, a administradora de consócio e os consorciados que representam pelo menos 30% dos consorciados ativos podem convocar uma assembleia extraordinária.",
+        "citations": [
+          {
+            "title": "Lei nº 11.795/2008, art. 19",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art19",
+            "cited_text": "Art. 19. A assembléia geral extraordinária será convocada pela administradora, por iniciativa própria ou por solicitação de 30% (trinta por cento) dos consorciados ativos do grupo, para deliberar sobr"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1973,
+          "output_tokens": 93,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q09",
+      "question": "Como são tomadas as decisões nas assembleias do grupo?",
+      "expected": [
+        "lei-11795:art-20"
+      ],
+      "cited": [
+        "res-bcb-285:art-44",
+        "res-bcb-285:art-48"
+      ],
+      "answer": {
+        "text": "[1] [2] As decisões nas assembleias do grupo são tomadas por maioria simples dos votos dos presentes, incluindo aqueles que enviarem seus votos por correspondência, física ou eletrônica, com controle de recebimento, ou outra forma previamente pactuada. A representação de ausentes nas assembléias gerais extraordinárias ocorre com a outorga de poderes específicos, inclusive à administradora, desde que constem informações relativas ao dia, hora e local e assuntos a serem deliberados.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 44",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art44",
+            "cited_text": "Art. 44. As assembleias gerais podem ser realizadas por meio presencial ou virtual, bem como por meio de procedimentos diversos que permitam a livre manifestação de vontade dos consorciados, instalada"
+          },
+          {
+            "title": "Resolução BCB nº 285/2023, art. 48",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art48",
+            "cited_text": "Art. 48. A administradora de consórcio deve lavrar atas das assembleias gerais, devendo delas constar, além de data, horário, local, número do grupo e da assembleia e a relação dos participantes, no m"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1931,
+          "output_tokens": 122,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": false,
+      "citation_precision": 0.0
+    },
+    {
+      "id": "q10",
+      "question": "O que significa ser contemplado?",
+      "expected": [
+        "lei-11795:art-22"
+      ],
+      "cited": [
+        "lei-11795:art-22",
+        "res-bcb-285:art-11"
+      ],
+      "answer": {
+        "text": "[2] [3]\n\nSer contemplado significa receber o crédito para a aquisição do bem ou serviço referenciado no grupo de consórcio, conforme estabelecido no contrato. De acordo com as leis e resoluções, a contemplação ocorre por meio de sorteio ou lance e é um requisito obrigatório para a disponibilização do crédito aos consorciados.",
+        "citations": [
+          {
+            "title": "Lei nº 11.795/2008, art. 22",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art22",
+            "cited_text": "Art. 22. A contemplação é a atribuição ao consorciado do crédito para a aquisição de bem ou serviço, bem como para a restituição das parcelas pagas, no caso dos consorciados excluídos, nos termos do a"
+          },
+          {
+            "title": "Resolução BCB nº 285/2023, art. 11",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art11",
+            "cited_text": "Art. 11. A contemplação é requisito obrigatório para fins de disponibilização do crédito aos consorciados, inclusive do crédito parcial ao consorciado excluído.\n§ 1º Os consorciados ativos somente con"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1071,
+          "output_tokens": 85,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 0.5
+    },
+    {
+      "id": "q11",
+      "question": "Em quanto tempo a administradora libera o crédito depois que sou contemplado?",
+      "expected": [
+        "res-bcb-285:art-16"
+      ],
+      "cited": [
+        "res-bcb-285:art-16"
+      ],
+      "answer": {
+        "text": "[1] Os recursos vinculados à contemplação devem ser aplicados em consonância com o disposto no art. 10, até o último dia útil anterior ao da utilização, na forma contratual. A administradora de consórcio deve colocar à disposição do consorciado contemplado o respectivo crédito até o terceiro dia útil após a homologação da contemplação.\n\n[1] A administradora libera o crédito até o terceiro dia útil após a homologação da contemplação.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 16",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art16",
+            "cited_text": "Art. 16. A administradora de consórcio deve colocar à disposição do consorciado contemplado o respectivo crédito até o terceiro dia útil após a homologação da contemplação.\nParágrafo único. Os recurso"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1387,
+          "output_tokens": 115,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q12",
+      "question": "A administradora pode cobrar tarifa pela emissão do boleto da parcela?",
+      "expected": [
+        "res-bcb-285:art-23"
+      ],
+      "cited": [
+        "res-bcb-285:art-23"
+      ],
+      "answer": {
+        "text": "[2] Os trechos não respondem à pergunta sobre a cobrança de tarifa pela emissão do boleto da parcela. De acordo com o artigo 23 da Resolução BCB nº 285/2023, é vedada a cobrança de tarifa pela emissão de boletos, carnês e assemelhados para pagamento das obrigações financeiras decorrentes das operações de consórcio.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 23",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art23",
+            "cited_text": "Art. 23. É vedada a cobrança de tarifa pela emissão de boletos, carnês e assemelhados para pagamento das obrigações financeiras decorrentes das operações de consórcio."
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1966,
+          "output_tokens": 104,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": true,
+      "citation_hit": false,
+      "citation_precision": 0.0
+    },
+    {
+      "id": "q13",
+      "question": "A administradora pode continuar cobrando taxa de administração de quem saiu do grupo?",
+      "expected": [
+        "res-bcb-285:art-21"
+      ],
+      "cited": [
+        "res-bcb-285:art-21"
+      ],
+      "answer": {
+        "text": "[2] A administradora de consórcio não pode continuar cobrando taxa de administração de quem saiu do grupo de consórcio, conforme estabelece o artigo 21 da Resolução BCB nº 285/2023.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 21",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art21",
+            "cited_text": "Art. 21. É vedada a cobrança de taxa de administração do consorciado após a sua exclusão do grupo de consórcio.\nParágrafo único. (Revogado pela Resolução BCB nº 362, de 14/12/2023.)"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 2083,
+          "output_tokens": 63,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q14",
+      "question": "O que é lance embutido?",
+      "expected": [
+        "res-bcb-285:art-13"
+      ],
+      "cited": [
+        "res-bcb-285:art-13"
+      ],
+      "answer": {
+        "text": "[1] O lance embutido é a utilização de parte do crédito previsto para recebimento na respectiva assembleia geral ordinária para a liquidação de prestações vincendas. O valor do lance vencedor deve ser integralmente deduzido do crédito previsto para distribuição na assembleia de contemplação, sendo disponibilizado ao consorciado contemplado os recursos correspondentes ao valor da diferença daí resultante, e destinado à quitação de prestações vincendas, observada a forma prevista no contrato.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 13",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art13",
+            "cited_text": "Art. 13. É admitida, para fins de contemplação em grupos de consórcio, a oferta de lance embutido, assim considerada a utilização de parte do crédito previsto para recebimento na respectiva assembleia"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 979,
+          "output_tokens": 118,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q15",
+      "question": "Posso usar o FGTS para dar lance?",
+      "expected": [
+        "res-bcb-285:art-53"
+      ],
+      "cited": [
+        "res-bcb-285:art-53"
+      ],
+      "answer": {
+        "text": "[1] Os trechos não respondem diretamente à pergunta sobre o uso do FGTS para dar lance. No entanto, o artigo 53 da Resolução BCB nº 285/2023 indica que a utilização de recursos do FGTS para dar lance deve seguir as disposições do Conselho Curador do FGTS e da Caixa Econômica Federal, ou outras entidades competentes.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 53",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art53",
+            "cited_text": "Art. 53. No oferecimento de lance com recursos do Fundo de Garantia do Tempo de Serviço (FGTS) devem ser observadas as disposições baixadas pelo Conselho Curador do FGTS e pela Caixa Econômica Federal"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1246,
+          "output_tokens": 94,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": true,
+      "citation_hit": false,
+      "citation_precision": 0.0
+    },
+    {
+      "id": "q16",
+      "question": "As assembleias podem ser feitas online?",
+      "expected": [
+        "res-bcb-285:art-44"
+      ],
+      "cited": [
+        "res-bcb-285:art-44"
+      ],
+      "answer": {
+        "text": "[1] Sim, as assembleias podem ser realizadas por meio virtual. De acordo com o artigo 44 da Resolução BCB nº 285/2023, as assembleias gerais podem ser realizadas presencialmente ou virtualmente, bem como por outros meios que permitam a livre manifestação de vontade dos consorciados.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 44",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art44",
+            "cited_text": "Art. 44. As assembleias gerais podem ser realizadas por meio presencial ou virtual, bem como por meio de procedimentos diversos que permitam a livre manifestação de vontade dos consorciados, instalada"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1405,
+          "output_tokens": 81,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q17",
+      "question": "Em que tipo de banco o dinheiro dos grupos precisa ficar depositado?",
+      "expected": [
+        "res-bcb-285:art-10",
+        "lei-11795:art-26"
+      ],
+      "cited": [
+        "lei-11795:art-26",
+        "res-bcb-285:art-10"
+      ],
+      "answer": {
+        "text": "[2] [1]\n\nOs recursos dos grupos de consórcio devem ser depositados em instituição financeira, conforme estabelecido no art. 26 da Lei nº 11.795/2008. De acordo com a Resolução BCB nº 285/2023, art. 10, esses recursos devem ser depositados em banco múltiplo com carteira comercial, banco comercial ou caixa econômica.",
+        "citations": [
+          {
+            "title": "Lei nº 11.795/2008, art. 26",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art26",
+            "cited_text": "Art. 26. Os recursos dos grupos de consórcio, coletados pela administradora, a qualquer tempo, serão depositados em instituição financeira e devem ser aplicados na forma estabelecida pelo Banco Centra"
+          },
+          {
+            "title": "Resolução BCB nº 285/2023, art. 10",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art10",
+            "cited_text": "Art. 10. Os recursos dos grupos de consórcio coletados pela administradora de consórcio devem ser obrigatoriamente depositados em banco múltiplo com carteira comercial, banco comercial ou caixa econôm"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1297,
+          "output_tokens": 108,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q18",
+      "question": "O que acontece se eu atrasar as parcelas depois de já ter usado o crédito?",
+      "expected": [
+        "res-bcb-285:art-27"
+      ],
+      "cited": [
+        "res-bcb-285:art-27",
+        "res-bcb-285:art-49"
+      ],
+      "answer": {
+        "text": "[1] Se você atrasar as parcelas depois de já ter usado o crédito, a administradora de consórcio deve adotar, de imediato, os procedimentos legais necessários à execução das garantias. [2] Além disso, a administradora deve fornecer informações sobre as parcelas em atraso, incluindo as consequências do descumprimento das obrigações financeiras.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 27",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art27",
+            "cited_text": "Art. 27. A administradora de consórcio deve adotar, de imediato, os procedimentos legais necessários à execução das garantias, se o consorciado contemplado que já tiver utilizado o crédito atrasar o p"
+          },
+          {
+            "title": "Resolução BCB nº 285/2023, art. 49",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art49",
+            "cited_text": "(continuação do art. 49)\nVIII - tabela contendo a discriminação dos pagamentos realizados pelo consorciado referentes, no mínimo, ao período relativo às últimas três assembleias gerais ordinárias, inc"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1934,
+          "output_tokens": 93,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 0.5
+    },
+    {
+      "id": "q19",
+      "question": "Que tipos de bens ou serviços podem ser comprados por consórcio?",
+      "expected": [
+        "res-bcb-285:art-5",
+        "lei-11795:art-12"
+      ],
+      "cited": [
+        "res-bcb-285:art-15",
+        "lei-11795:art-12"
+      ],
+      "answer": {
+        "text": "[1] e [2] Tratam dos tipos de bens ou serviços que podem ser comprados por consórcio. Podem ser adquiridos bens móveis ou imóveis, serviços de qualquer natureza, bem como veículos, aeronaves, embarcações, máquinas e equipamentos. [2]",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 15",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art15",
+            "cited_text": "Art. 15. Os recursos do grupo de consórcio podem ser utilizados para atender exclusivamente as seguintes finalidades:\nI - aquisição pelo consorciado contemplado, em vendedor ou fornecedor de bem ou pr"
+          },
+          {
+            "title": "Lei nº 11.795/2008, art. 12",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art12",
+            "cited_text": "Art. 12. O contrato de participação em grupo de consórcio, por adesão, poderá ter como referência bem móvel, imóvel ou serviço de qualquer natureza.\nParágrafo único. O contrato de grupo para a aquisiç"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1824,
+          "output_tokens": 73,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 0.5
+    },
+    {
+      "id": "q20",
+      "question": "Qual o prazo para encerrar o grupo depois da última assembleia de contemplação?",
+      "expected": [
+        "lei-11795:art-32"
+      ],
+      "cited": [
+        "lei-11795:art-32"
+      ],
+      "answer": {
+        "text": "[1] O prazo para encerrar o grupo após a última assembleia de contemplação é de 120 dias, conforme estabelecido na Lei nº 11.795/2008, art. 32, § 1º.",
+        "citations": [
+          {
+            "title": "Lei nº 11.795/2008, art. 32",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art32",
+            "cited_text": "Art. 32. O encerramento do grupo deve ocorrer no prazo máximo de 120 (cento e vinte) dias, contado da data da realização da última assembléia de contemplação do grupo de consórcio e desde que decorrid"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1722,
+          "output_tokens": 60,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q21",
+      "question": "O que são recursos não procurados?",
+      "expected": [
+        "lei-11795:art-33"
+      ],
+      "cited": [
+        "lei-11795:art-38",
+        "lei-11795:art-33"
+      ],
+      "answer": {
+        "text": "[1] Os recursos não procurados são considerados como recursos que não foram solicitados ou buscados por seus respectivos proprietários, independentemente de sua origem.\n\n[2] Os recursos não procurados são aqueles que sobram no encerramento do grupo de consórcio e são considerados pelos consorciados e participantes excluídos.",
+        "citations": [
+          {
+            "title": "Lei nº 11.795/2008, art. 38",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art38",
+            "cited_text": "Art. 38. Os recursos não procurados, independentemente de sua origem, devem ter tratamento contábil específico, de maneira independente dos registros contábeis da administradora de consórcio."
+          },
+          {
+            "title": "Lei nº 11.795/2008, art. 33",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art33",
+            "cited_text": "Art. 33. As disponibilidades financeiras remanescentes na data do encerramento do grupo são consideradas recursos não procurados pelos respectivos consorciados e participantes excluídos."
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 810,
+          "output_tokens": 77,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 0.5
+    },
+    {
+      "id": "q22",
+      "question": "Em quantos dias a administradora tem que pagar quem aparece para buscar dinheiro esquecido no grupo encerrado?",
+      "expected": [
+        "lei-11795:art-36"
+      ],
+      "cited": [
+        "lei-11795:art-36"
+      ],
+      "answer": {
+        "text": "O trecho que trata do assunto é [2].\n\nA administradora de consórcio deve providenciar o pagamento no prazo máximo de 30 (trinta) dias corridos a contar do comparecimento do consorciado com direito a recursos não procurados. [2]",
+        "citations": [
+          {
+            "title": "Lei nº 11.795/2008, art. 36",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art36",
+            "cited_text": "Art. 36. As administradoras de consórcio deverão providenciar o pagamento no prazo máximo de 30 (trinta) dias corridos a contar do comparecimento do consorciado com direito a recursos não procurados."
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1560,
+          "output_tokens": 65,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q23",
+      "question": "Quem paga a auditoria das demonstrações financeiras do grupo?",
+      "expected": [
+        "res-bcb-285:art-24"
+      ],
+      "cited": [
+        "res-bcb-285:art-24"
+      ],
+      "answer": {
+        "text": "[1] As despesas com auditoria independente das demonstrações financeiras dos grupos de consórcio são de responsabilidade da administradora de consórcio.\n\nA administradora de consórcio é a responsável pelo pagamento da auditoria das demonstrações financeiras do grupo de consórcio.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 24",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art24",
+            "cited_text": "Art. 24. As despesas com auditoria independente das demonstrações financeiras dos grupos de consórcio, bem como despesas bancárias para gerenciamento dos grupos de consórcio, são de responsabilidade d"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1734,
+          "output_tokens": 67,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q24",
+      "question": "A taxa de administração pode ser cobrada adiantada, no momento da adesão?",
+      "expected": [
+        "res-bcb-285:art-20",
+        "res-bcb-285:art-19",
+        "lei-11795:art-27"
+      ],
+      "cited": [
+        "lei-11795:art-27"
+      ],
+      "answer": {
+        "text": "[2] Sim, a taxa de administração pode ser cobrada adiantada, no momento da adesão. De acordo com o § 3º do art. 27 da Lei nº 11.795/2008, é facultado estipular no contrato a cobrança de valor a título de antecipação de taxa de administração, destinado ao pagamento de despesas imediatas vinculadas à venda de cotas de grupo de consórcio e remuneração de representantes e corretores, devendo ser destacado do valor da taxa de administração que compõe a prestação, sendo exigível apenas no ato da assinatura do contrato de participação em grupo de consórcio, por adesão.",
+        "citations": [
+          {
+            "title": "Lei nº 11.795/2008, art. 27",
+            "source": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm#art27",
+            "cited_text": "Art. 27. O consorciado obriga-se a pagar prestação cujo valor corresponde à soma das importâncias referentes à parcela destinada ao fundo comum do grupo, à taxa de administração e às demais obrigações"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1828,
+          "output_tokens": 174,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q25",
+      "question": "Existe limite de diferença entre o maior e o menor crédito de um mesmo grupo?",
+      "expected": [
+        "res-bcb-285:art-7"
+      ],
+      "cited": [
+        "res-bcb-285:art-7"
+      ],
+      "answer": {
+        "text": "[1] Sim, existe um limite para a diferença entre o maior e o menor crédito de um mesmo grupo. De acordo com o artigo 7 da Resolução BCB nº 285/2023, o crédito de menor valor não pode ser inferior a 50% do crédito de maior valor.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 7",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art7",
+            "cited_text": "Art. 7. Nos grupos de consórcio em que os créditos sejam de valores diferenciados, o crédito de menor valor, vigente ou definido na data da constituição do grupo, não pode ser inferior a 50% (cinquent"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1546,
+          "output_tokens": 69,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q26",
+      "question": "O número de cotas do grupo pode mudar durante o consórcio?",
+      "expected": [
+        "res-bcb-285:art-8"
+      ],
+      "cited": [
+        "res-bcb-285:art-8"
+      ],
+      "answer": {
+        "text": "[1] Os trechos não respondem à pergunta sobre a possibilidade de mudança no número de cotas durante o consórcio. De acordo com o artigo 8 da Resolução BCB nº 285/2023, o número máximo de cotas ativas do grupo de consórcio não pode ser alterado ao longo de sua duração, exceto nas situações de fusão a outro grupo.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 8",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art8",
+            "cited_text": "Art. 8. O número máximo de cotas ativas do grupo de consórcio, fixado na data de sua constituição, não poderá ser alterado ao longo de sua duração, exceto nas situações de fusão a outro grupo."
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 1250,
+          "output_tokens": 98,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": true,
+      "citation_hit": false,
+      "citation_precision": 0.0
+    },
+    {
+      "id": "q27",
+      "question": "Se o consorciado morrer antes de ser contemplado e a cota tiver seguro, o que acontece?",
+      "expected": [
+        "res-bcb-285:art-14"
+      ],
+      "cited": [
+        "res-bcb-285:art-14"
+      ],
+      "answer": {
+        "text": "O trecho [1] trata do assunto.\n\nSe o consorciado titular de cota não contemplada protegida por seguro vinculado a grupo de consócio falecer, o valor pago pela seguradora deve ser considerado como lance vencedor para fins da primeira assembleia geral ordinária subsequente, se o montante da indenização for igual ou superior ao saldo devedor da cota.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 14",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art14",
+            "cited_text": "Art. 14. No caso de falecimento de consorciado titular de cota não contemplada protegida por seguro vinculado a grupo de consórcio, o valor pago por seguradora ou entidade prestadora de serviço da esp"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 2173,
+          "output_tokens": 91,
+          "invalid_citations": 0
+        }
+      },
+      "says_not_covered": false,
+      "citation_hit": true,
+      "citation_precision": 1.0
+    },
+    {
+      "id": "q28",
+      "question": "Qual é a taxa de juros do financiamento imobiliário da Caixa?",
+      "expected": [],
+      "cited": [],
+      "answer": {
+        "text": "Nenhum dos trechos fornecidos trata especificamente da taxa de juros do financiamento imobiliário da Caixa. Portanto, os trechos não respondem à pergunta.",
+        "citations": [],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 925,
+          "output_tokens": 42,
+          "invalid_citations": 0
+        }
+      },
+      "abstained": true
+    },
+    {
+      "id": "q29",
+      "question": "Qual administradora de consórcio cobra a menor taxa?",
+      "expected": [],
+      "cited": [
+        "res-bcb-285:art-25-B"
+      ],
+      "answer": {
+        "text": "[5] Os trechos não respondem. Os trechos fornecidos não contêm informações sobre as taxas cobradas pelas administradoras de consórcio, portanto não é possível determinar qual administradora cobra a menor taxa com base nessas informações.",
+        "citations": [
+          {
+            "title": "Resolução BCB nº 285/2023, art. 25-B",
+            "source": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285#art25-B",
+            "cited_text": "(continuação do art. 25-B)\n§ 3º Na hipótese de que trata o caput , a administradora poderá cobrar taxa de administração sobre os valores de que tratam os incisos I e II do § 1º. (Incluído pela Resoluç"
+          }
+        ],
+        "stop_reason": "stop",
+        "model": "qwen2.5:7b",
+        "usage": {
+          "input_tokens": 2021,
+          "output_tokens": 59,
+          "invalid_citations": 0
+        }
+      },
+      "abstained": false
+    }
+  ]
+}

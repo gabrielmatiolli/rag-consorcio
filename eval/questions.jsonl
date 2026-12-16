@@ -1,0 +1,29 @@
+{"id": "q01", "question": "Quem fiscaliza as administradoras de consórcio?", "expected": ["lei-11795:art-6", "lei-11795:art-7"]}
+{"id": "q02", "question": "O que é um consórcio, segundo a lei?", "expected": ["lei-11795:art-2"]}
+{"id": "q03", "question": "Posso passar minha cota de consórcio para outra pessoa?", "expected": ["lei-11795:art-13"]}
+{"id": "q04", "question": "Quantas cotas uma mesma pessoa pode ter no mesmo grupo?", "expected": ["res-bcb-285:art-9", "lei-11795:art-15"]}
+{"id": "q05", "question": "Se eu desistir do consórcio, recebo de volta o que já paguei?", "expected": ["lei-11795:art-30", "res-bcb-285:art-32"]}
+{"id": "q06", "question": "Quando o grupo de consórcio passa a existir oficialmente?", "expected": ["lei-11795:art-16"]}
+{"id": "q07", "question": "Quantos consorciados representam o grupo perante a administradora?", "expected": ["lei-11795:art-17"]}
+{"id": "q08", "question": "Quem pode convocar uma assembleia extraordinária?", "expected": ["lei-11795:art-19"]}
+{"id": "q09", "question": "Como são tomadas as decisões nas assembleias do grupo?", "expected": ["lei-11795:art-20"]}
+{"id": "q10", "question": "O que significa ser contemplado?", "expected": ["lei-11795:art-22"]}
+{"id": "q11", "question": "Em quanto tempo a administradora libera o crédito depois que sou contemplado?", "expected": ["res-bcb-285:art-16"]}
+{"id": "q12", "question": "A administradora pode cobrar tarifa pela emissão do boleto da parcela?", "expected": ["res-bcb-285:art-23"]}
+{"id": "q13", "question": "A administradora pode continuar cobrando taxa de administração de quem saiu do grupo?", "expected": ["res-bcb-285:art-21"]}
+{"id": "q14", "question": "O que é lance embutido?", "expected": ["res-bcb-285:art-13"]}
+{"id": "q15", "question": "Posso usar o FGTS para dar lance?", "expected": ["res-bcb-285:art-53"]}
+{"id": "q16", "question": "As assembleias podem ser feitas online?", "expected": ["res-bcb-285:art-44"]}
+{"id": "q17", "question": "Em que tipo de banco o dinheiro dos grupos precisa ficar depositado?", "expected": ["res-bcb-285:art-10", "lei-11795:art-26"]}
+{"id": "q18", "question": "O que acontece se eu atrasar as parcelas depois de já ter usado o crédito?", "expected": ["res-bcb-285:art-27"]}
+{"id": "q19", "question": "Que tipos de bens ou serviços podem ser comprados por consórcio?", "expected": ["res-bcb-285:art-5", "lei-11795:art-12"]}
+{"id": "q20", "question": "Qual o prazo para encerrar o grupo depois da última assembleia de contemplação?", "expected": ["lei-11795:art-32"]}
+{"id": "q21", "question": "O que são recursos não procurados?", "expected": ["lei-11795:art-33"]}
+{"id": "q22", "question": "Em quantos dias a administradora tem que pagar quem aparece para buscar dinheiro esquecido no grupo encerrado?", "expected": ["lei-11795:art-36"]}
+{"id": "q23", "question": "Quem paga a auditoria das demonstrações financeiras do grupo?", "expected": ["res-bcb-285:art-24"]}
+{"id": "q24", "question": "A taxa de administração pode ser cobrada adiantada, no momento da adesão?", "expected": ["res-bcb-285:art-20", "res-bcb-285:art-19", "lei-11795:art-27"]}
+{"id": "q25", "question": "Existe limite de diferença entre o maior e o menor crédito de um mesmo grupo?", "expected": ["res-bcb-285:art-7"]}
+{"id": "q26", "question": "O número de cotas do grupo pode mudar durante o consórcio?", "expected": ["res-bcb-285:art-8"]}
+{"id": "q27", "question": "Se o consorciado morrer antes de ser contemplado e a cota tiver seguro, o que acontece?", "expected": ["res-bcb-285:art-14"]}
+{"id": "q28", "question": "Qual é a taxa de juros do financiamento imobiliário da Caixa?", "expected": []}
+{"id": "q29", "question": "Qual administradora de consórcio cobra a menor taxa?", "expected": []}

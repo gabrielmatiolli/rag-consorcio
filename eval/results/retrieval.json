@@ -1,0 +1,195 @@
+{
+  "keyword": {
+    "hit@5": 0.7037037037037037,
+    "recall@5": 0.6543209876543209,
+    "mrr": 0.5493827160493827,
+    "misses": [
+      {
+        "id": "q02",
+        "question": "O que é um consórcio, segundo a lei?",
+        "got": [
+          "lei-11795:art-7",
+          "lei-11795:art-35",
+          "res-bcb-285:art-25-A",
+          "lei-11795:art-25",
+          "res-bcb-285:art-25-B"
+        ]
+      },
+      {
+        "id": "q03",
+        "question": "Posso passar minha cota de consórcio para outra pessoa?",
+        "got": [
+          "lei-11795:art-2",
+          "res-bcb-285:art-26",
+          "res-bcb-285:art-8",
+          "res-bcb-285:art-46",
+          "lei-11795:art-15"
+        ]
+      },
+      {
+        "id": "q05",
+        "question": "Se eu desistir do consórcio, recebo de volta o que já paguei?",
+        "got": [
+          "lei-11795:art-5",
+          "res-bcb-285:art-41",
+          "lei-11795:art-31",
+          "res-bcb-285:art-29",
+          "res-bcb-285:art-40"
+        ]
+      },
+      {
+        "id": "q06",
+        "question": "Quando o grupo de consórcio passa a existir oficialmente?",
+        "got": [
+          "res-bcb-285:art-1",
+          "res-bcb-285:art-24",
+          "res-bcb-285:art-56",
+          "lei-11795:art-11",
+          "lei-11795:art-46"
+        ]
+      },
+      {
+        "id": "q10",
+        "question": "O que significa ser contemplado?",
+        "got": [
+          "res-bcb-285:art-17",
+          "res-bcb-285:art-37",
+          "res-bcb-285:art-16",
+          "res-bcb-285:art-14",
+          "lei-11795:art-30"
+        ]
+      },
+      {
+        "id": "q11",
+        "question": "Em quanto tempo a administradora libera o crédito depois que sou contemplado?",
+        "got": [
+          "res-bcb-285:art-48",
+          "lei-11795:art-26",
+          "lei-11795:art-17",
+          "res-bcb-285:art-53",
+          "res-bcb-285:art-3"
+        ]
+      },
+      {
+        "id": "q13",
+        "question": "A administradora pode continuar cobrando taxa de administração de quem saiu do grupo?",
+        "got": [
+          "res-bcb-285:art-25-B",
+          "res-bcb-285:art-32-A",
+          "res-bcb-285:art-20",
+          "res-bcb-285:art-19",
+          "res-bcb-285:art-48"
+        ]
+      },
+      {
+        "id": "q22",
+        "question": "Em quantos dias a administradora tem que pagar quem aparece para buscar dinheiro esquecido no grupo encerrado?",
+        "got": [
+          "res-bcb-285:art-20",
+          "res-bcb-285:art-57",
+          "res-bcb-285:art-38",
+          "res-bcb-285:art-40",
+          "lei-11795:art-5"
+        ]
+      }
+    ]
+  },
+  "vector": {
+    "hit@5": 0.8888888888888888,
+    "recall@5": 0.8580246913580247,
+    "mrr": 0.6586419753086419,
+    "misses": [
+      {
+        "id": "q03",
+        "question": "Posso passar minha cota de consórcio para outra pessoa?",
+        "got": [
+          "lei-11795:art-15",
+          "lei-11795:art-2",
+          "lei-11795:art-11",
+          "lei-11795:art-5",
+          "res-bcb-285:art-14"
+        ]
+      },
+      {
+        "id": "q05",
+        "question": "Se eu desistir do consórcio, recebo de volta o que já paguei?",
+        "got": [
+          "res-bcb-285:art-15",
+          "lei-11795:art-5",
+          "res-bcb-285:art-40",
+          "res-bcb-285:art-49",
+          "res-bcb-285:art-41"
+        ]
+      },
+      {
+        "id": "q06",
+        "question": "Quando o grupo de consórcio passa a existir oficialmente?",
+        "got": [
+          "res-bcb-285:art-50",
+          "lei-11795:art-3",
+          "res-bcb-285:art-57",
+          "res-bcb-285:art-45",
+          "res-bcb-285:art-36"
+        ]
+      }
+    ]
+  },
+  "hybrid": {
+    "hit@5": 0.8888888888888888,
+    "recall@5": 0.8703703703703703,
+    "mrr": 0.7111111111111111,
+    "misses": [
+      {
+        "id": "q03",
+        "question": "Posso passar minha cota de consórcio para outra pessoa?",
+        "got": [
+          "lei-11795:art-2",
+          "lei-11795:art-15",
+          "lei-11795:art-14",
+          "lei-11795:art-11",
+          "lei-11795:art-5"
+        ]
+      },
+      {
+        "id": "q05",
+        "question": "Se eu desistir do consórcio, recebo de volta o que já paguei?",
+        "got": [
+          "res-bcb-285:art-41",
+          "res-bcb-285:art-40",
+          "res-bcb-285:art-15",
+          "res-bcb-285:art-30",
+          "lei-11795:art-5"
+        ]
+      },
+      {
+        "id": "q10",
+        "question": "O que significa ser contemplado?",
+        "got": [
+          "res-bcb-285:art-14",
+          "res-bcb-285:art-17",
+          "res-bcb-285:art-11",
+          "res-bcb-285:art-12",
+          "res-bcb-285:art-16"
+        ]
+      }
+    ]
+  },
+  "hybrid+rerank": {
+    "hit@5": 0.9629629629629629,
+    "recall@5": 0.9629629629629629,
+    "mrr": 0.7685185185185185,
+    "misses": [
+      {
+        "id": "q05",
+        "question": "Se eu desistir do consórcio, recebo de volta o que já paguei?",
+        "got": [
+          "res-bcb-285:art-30",
+          "res-bcb-285:art-40",
+          "res-bcb-285:art-32-A",
+          "res-bcb-285:art-15",
+          "res-bcb-285:art-28"
+        ]
+      }
+    ]
+  }
+}
