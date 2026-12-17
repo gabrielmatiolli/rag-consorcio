@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regras de consórcio · RAG</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f6f4; --surface: #ffffff; --surface-2: #f0f0ee; --border: #e2e2de;
+    --text: #191919; --muted: #666666; --accent: #1f6fd1; --accent-soft: #e6f0fb;
+    --warn: #9a5b00; --radius: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141414; --surface: #1d1d1d; --surface-2: #262626; --border: #333333;
+      --text: #efefef; --muted: #9c9c9c; --accent: #4b9bf0; --accent-soft: #1b2d44; --warn: #e0a440;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 24px; margin: 0; }
+  .sub { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+  .model { font-size: 13px; color: var(--muted); }
+  form { margin-top: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+  textarea { width: 100%; min-height: 64px; resize: vertical; border: 0; outline: none; background: transparent; color: var(--text); font: inherit; font-size: 18px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+  select, button { font: inherit; font-size: 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 7px 10px; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; padding: 8px 18px; cursor: pointer; }
+  button.primary:disabled { opacity: .6; cursor: default; }
+  .examples { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .examples button { cursor: pointer; font-size: 13px; border-radius: 999px; padding: 5px 12px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; margin-top: 20px; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; min-height: 120px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+  .status { color: var(--muted); font-size: 14px; }
+  .answer { white-space: pre-wrap; font-size: 17px; }
+  .cite { display: inline-block; min-width: 24px; padding: 0 6px; margin: 0 1px; border: 0; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; line-height: 22px; cursor: pointer; vertical-align: 1px; }
+  .meta { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .sources { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .error { color: var(--warn); }
+  .passage { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; transition: border-color .2s, box-shadow .2s; }
+  .passage.hit { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .passage.cited .num { background: var(--accent); color: #fff; }
+  .ptitle { display: flex; gap: 10px; align-items: baseline; font-weight: 600; font-size: 15px; }
+  .num { flex: none; border-radius: 6px; background: var(--surface-2); padding: 0 7px; font-size: 13px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .badge { font-size: 12px; background: var(--surface-2); color: var(--muted); border-radius: 6px; padding: 2px 8px; }
+  .ptext { font-size: 14px; color: var(--muted); white-space: pre-wrap; }
+  .pactions { display: flex; gap: 14px; margin-top: 6px; font-size: 13px; }
+  .link { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font-size: 13px; text-decoration: none; }
+  footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Regras de consórcio</h1>
+      <p class="sub">Respostas com base na Lei nº 11.795/2008 e na Resolução BCB nº 285/2023, citando os artigos usados.</p>
+    </div>
+    <span class="model" id="model"></span>
+  </header>
+
+  <form id="form">
+    <textarea id="q" placeholder="Pergunte sobre consórcio, por exemplo: posso usar o FGTS para dar lance?" maxlength="1000"></textarea>
+    <div class="row">
+      <label class="model">Busca
+        <select id="mode">
+          <option value="hybrid+rerank">Híbrida + reranker</option>
+          <option value="hybrid">Híbrida</option>
+          <option value="vector">Vetorial</option>
+          <option value="keyword">Palavra-chave</option>
+        </select>
+      </label>
+      <button class="primary" id="go" type="submit">Perguntar</button>
+    </div>
+  </form>
+  <div class="examples" id="examples"></div>
+
+  <main>
+    <section>
+      <h2>Resposta</h2>
+      <div id="status" class="status">Faça uma pergunta para começar.</div>
+      <div id="answer" class="answer"></div>
+      <div id="sources" class="sources"></div>
+      <div id="meta" class="meta"></div>
+    </section>
+    <section>
+      <h2>Como a busca chegou aqui</h2>
+      <div id="passages" class="status">Os trechos usados na resposta aparecem aqui.</div>
+    </section>
+  </main>
+
+  <footer>
+    Informação sobre a norma, não orientação jurídica para um caso concreto.
+    Textos oficiais: <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11795.htm" target="_blank" rel="noopener">Lei nº 11.795/2008</a> ·
+    <a href="https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=285" target="_blank" rel="noopener">Resolução BCB nº 285/2023</a>
+  </footer>
+</div>
+
+<script>
+const EXAMPLES = [
+  "Posso usar o FGTS para dar lance?",
+  "A administradora pode cobrar tarifa pelo boleto da parcela?",
+  "A taxa de administração pode ser cobrada adiantada, no momento da adesão?",
+  "Se o consorciado morrer antes de ser contemplado e a cota tiver seguro, o que acontece?",
+  "Qual é a taxa de juros do financiamento imobiliário da Caixa?",
+];
+const $ = (id) => document.getElementById(id);
+let controller = null, timer = null, passages = [], cited = new Set();
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v);
+  }
+  for (const c of children) node.append(c);
+  return node;
+}
+
+function startTimer(label) {
+  clearInterval(timer);
+  const t0 = performance.now();
+  const tick = () => { $("status").textContent = `${label} ${Math.round((performance.now() - t0) / 1000)} s`; };
+  tick();
+  timer = setInterval(tick, 500);
+}
+function stopTimer(text) { clearInterval(timer); $("status").textContent = text; }
+
+// The model cites passages as [n]; each valid number becomes a button that opens that passage.
+function renderAnswer(text) {
+  const box = $("answer");
+  box.replaceChildren();
+  for (const part of text.split(/(\[\d+\])/)) {
+    const m = part.match(/^\[(\d+)\]$/);
+    const n = m && Number(m[1]);
+    if (n && n >= 1 && n <= passages.length) {
+      box.append(el("button", { class: "cite", type: "button", title: passages[n - 1].title, onclick: () => focusPassage(n) }, String(n)));
+    } else {
+      box.append(part);
+    }
+  }
+}
+
+function ordinal(n) { return n ? `${n}º` : "fora dos 30"; }
+
+function renderPassages() {
+  const box = $("passages");
+  box.className = "";
+  box.replaceChildren();
+  for (const p of passages) {
+    const badges = el("div", { class: "badges" });
+    if (p.vector_rank !== null || p.keyword_rank !== null) {
+      badges.append(el("span", { class: "badge" }, `vetorial: ${ordinal(p.vector_rank)}`));
+      badges.append(el("span", { class: "badge" }, `palavra-chave: ${ordinal(p.keyword_rank)}`));
+    }
+    if (p.rerank_score !== null) badges.append(el("span", { class: "badge" }, `reranker: ${p.rerank_score.toFixed(2)}`));
+
+    const short = p.content.length > 240 ? p.content.slice(0, 240).replace(/\s+\S*$/, "") + "…" : p.content;
+    const text = el("div", { class: "ptext" }, short);
+    const toggle = el("button", { class: "link", type: "button" }, "ver artigo completo");
+    toggle.addEventListener("click", () => {
+      const open = toggle.dataset.open === "1";
+      text.textContent = open ? short : p.content;
+      toggle.textContent = open ? "ver artigo completo" : "recolher";
+      toggle.dataset.open = open ? "0" : "1";
+    });
+    const actions = el("div", { class: "pactions" });
+    if (p.content.length > 240) actions.append(toggle);
+    actions.append(el("a", { class: "link", href: p.url, target: "_blank", rel: "noopener" }, "texto oficial"));
+
+    box.append(el("article", { class: "passage" + (cited.has(p.n) ? " cited" : ""), id: `p${p.n}` },
+      el("div", { class: "ptitle" }, el("span", { class: "num" }, String(p.n)), p.title),
+      badges, text, actions));
+  }
+}
+
+function focusPassage(n) {
+  const card = $(`p${n}`);
+  if (!card) return;
+  const toggle = card.querySelector(".link");
+  if (toggle && toggle.tagName === "BUTTON" && toggle.dataset.open !== "1") toggle.click();
+  document.querySelectorAll(".passage.hit").forEach((c) => c.classList.remove("hit"));
+  card.classList.add("hit");
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function renderDone(d) {
+  renderAnswer(d.text);
+  cited = new Set(d.citations.map((c) => c.n).filter(Boolean));
+  renderPassages();
+  const sources = $("sources");
+  sources.replaceChildren();
+  const seen = new Set();
+  for (const c of d.citations) {
+    if (!c.n || seen.has(c.n)) continue;
+    seen.add(c.n);
+    sources.append(el("div", {}, el("button", { class: "cite", type: "button", onclick: () => focusPassage(c.n) }, String(c.n)), " ", c.title));
+  }
+  const tokens = d.usage && d.usage.output_tokens ? ` · ${d.usage.output_tokens} tokens gerados` : "";
+  $("meta").textContent = `${d.model} · ${d.seconds} s no total${tokens}`;
+  stopTimer(cited.size ? "" : "Nenhum trecho citado.");
+}
+
+async function ask(question) {
+  if (controller) controller.abort();
+  controller = new AbortController();
+  passages = []; cited = new Set();
+  $("answer").replaceChildren(); $("sources").replaceChildren(); $("meta").textContent = "";
+  $("passages").className = "status"; $("passages").textContent = "Buscando…";
+  $("go").disabled = true;
+  let text = "";
+  try {
+    const res = await fetch("/ask/stream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, mode: $("mode").value }),
+      signal: controller.signal,
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += value;
+      let cut;
+      while ((cut = buffer.indexOf("\n\n")) >= 0) {
+        const raw = buffer.slice(0, cut);
+        buffer = buffer.slice(cut + 2);
+        const name = (raw.match(/^event: (.*)$/m) || [])[1];
+        const data = JSON.parse((raw.match(/^data: (.*)$/m) || [])[1] || "{}");
+        if (name === "status" && data.step === "search") startTimer("Buscando os artigos…");
+        if (name === "status" && data.step === "answer") startTimer("Escrevendo a resposta…");
+        if (name === "passages") { passages = data.passages; renderPassages(); }
+        if (name === "token") { text += data.text; renderAnswer(text); }
+        if (name === "done") renderDone(data);
+        if (name === "error") throw new Error(data.message);
+      }
+    }
+  } catch (e) {
+    if (e.name !== "AbortError") { stopTimer(""); $("status").replaceChildren(el("span", { class: "error" }, `Erro: ${e.message}`)); }
+  } finally {
+    $("go").disabled = false;
+  }
+}
+
+$("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = $("q").value.trim();
+  if (q.length >= 3) ask(q);
+});
+$("q").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); }
+});
+for (const q of EXAMPLES) {
+  $("examples").append(el("button", { type: "button", onclick: () => { $("q").value = q; ask(q); } }, q));
+}
+fetch("/health").then((r) => r.json()).then((h) => { $("model").textContent = `${h.model} · ${h.chunks} trechos indexados`; }).catch(() => {});
+</script>
+</body>
+</html>

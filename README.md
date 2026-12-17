@@ -37,7 +37,7 @@ rag ingest                           # parse, embed and store (first run downloa
 rag search "posso usar FGTS no lance?" --mode hybrid
 rag ask "Se eu desistir do consórcio, recebo de volta o que paguei?"
 
-uvicorn rag_consorcio.api:app --reload   # POST /ask, POST /search, GET /health
+uvicorn rag_consorcio.api:app --reload   # web page at http://localhost:8000, plus POST /ask, POST /search, GET /health
 ```
 
 To answer with a local model instead of Claude (no API cost):
@@ -46,6 +46,16 @@ To answer with a local model instead of Claude (no API cost):
 ollama pull qwen2.5:7b   # or qwen2.5:3b on smaller GPUs
 LLM_PROVIDER=ollama rag ask "Posso usar o FGTS para dar lance?"
 ```
+
+### Web page
+
+`uvicorn rag_consorcio.api:app` serves a single page at http://localhost:8000. It shows:
+
+- the answer while the model writes it (`POST /ask/stream`, server-sent events), with each `[n]` as a button that opens the cited article;
+- the six passages that were sent to the model, with the rank each one got in vector search and in keyword search and its reranker score, so you can see why a passage was picked;
+- a search-mode selector, to compare vector, keyword and hybrid search on the same question.
+
+The page is one HTML file with no build step (`src/rag_consorcio/static/index.html`). With `LLM_PROVIDER=ollama` on a 4 GB GPU, the first question takes over a minute while the models load; after that, search takes a few seconds and the 7B model writes 2 to 3 words a second, because part of it runs on the CPU. With Claude the answer arrives in one piece, not streamed.
 
 The official texts are already in `data/raw` (see `data/SOURCES.md`); `rag download` fetches them again. `rag chunks` prints the chunks as JSONL without touching the database.
 
@@ -102,10 +112,11 @@ src/rag_consorcio/
   retrieve.py   RRF fusion and reranking
   answer.py     Claude call with search_result blocks and citations
   answer_local.py  Ollama call with numbered-passage citations
-  api.py        FastAPI
+  api.py        FastAPI: the page, /ask, /ask/stream (server-sent events), /search
+  static/       the web page, one HTML file
   cli.py        rag download | chunks | ingest | search | ask
 eval/           questions and evaluation scripts
-tests/          parser, fusion and answer tests (no database or API needed)
+tests/          parser, fusion, answer and API tests (no database or model needed)
 ```
 
 ## Limits

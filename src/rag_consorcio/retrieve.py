@@ -36,6 +36,10 @@ def search(conn, query: str, mode: Mode = "hybrid+rerank", top_k: int | None = N
     by_vector = store.vector_search(conn, embed.embed_query(query), n)
     by_keyword = store.keyword_search(conn, query, n)
     rows = {r["id"]: r for r in by_vector + by_keyword}
+    # Kept on each row so the interface can show which search found a passage.
+    for name, ranking in (("vector_rank", by_vector), ("keyword_rank", by_keyword)):
+        for rank, r in enumerate(ranking, start=1):
+            rows[r["id"]][name] = rank
     fused = [rows[i] for i in rrf([[r["id"] for r in by_vector], [r["id"] for r in by_keyword]])]
 
     if mode == "hybrid":
@@ -44,4 +48,6 @@ def search(conn, query: str, mode: Mode = "hybrid+rerank", top_k: int | None = N
     pool = fused[:n]
     scores = embed.rerank(query, [f"{r['source_title']}, art. {r['article']}\n{r['content']}" for r in pool])
     ranked = sorted(zip(scores, pool, strict=True), key=lambda x: x[0], reverse=True)
+    for score, r in ranked:
+        r["rerank_score"] = float(score)
     return [r for _, r in ranked[:top_k]]

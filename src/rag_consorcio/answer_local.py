@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 import urllib.request
+from collections.abc import Callable, Iterator
 
 from .answer import Answer, Citation
 from .config import settings
@@ -39,28 +40,41 @@ def _prompt(question: str, chunks: list[dict]) -> str:
     )
 
 
-def _chat(messages: list[dict]) -> dict:
+def _request(messages: list[dict], stream: bool) -> urllib.request.Request:
     body = json.dumps({
         "model": settings.ollama_model,
         "messages": messages,
-        "stream": False,
+        "stream": stream,
         # Low temperature: the task is to restate the passages, not to be creative.
         "options": {"temperature": 0.1, "num_ctx": 8192},
     }).encode()
-    req = urllib.request.Request(
+    return urllib.request.Request(
         f"{settings.ollama_url}/api/chat", data=body, headers={"Content-Type": "application/json"}
     )
-    with urllib.request.urlopen(req, timeout=600) as resp:
+
+
+def _chat(messages: list[dict]) -> dict:
+    with urllib.request.urlopen(_request(messages, stream=False), timeout=600) as resp:
         return json.loads(resp.read())
 
 
-def answer_local(question: str, chunks: list[dict], chat=_chat) -> Answer:
-    data = chat([
+def _chat_stream(messages: list[dict]) -> Iterator[dict]:
+    """Yields Ollama's streamed chunks: one JSON object per line, the last with done=true."""
+    with urllib.request.urlopen(_request(messages, stream=True), timeout=600) as resp:
+        for line in resp:
+            if line.strip():
+                yield json.loads(line)
+
+
+def _messages(question: str, chunks: list[dict]) -> list[dict]:
+    return [
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": _prompt(question, chunks)},
-    ])
-    text = data["message"]["content"].strip()
+    ]
 
+
+def _build(text: str, chunks: list[dict], data: dict) -> Answer:
+    text = text.strip()
     citations, invalid, seen = [], 0, set()
     for n in (int(m) for m in CITE_RE.findall(text)):
         if not 1 <= n <= len(chunks):
@@ -87,3 +101,23 @@ def answer_local(question: str, chunks: list[dict], chat=_chat) -> Answer:
             "invalid_citations": invalid,
         },
     )
+
+
+def answer_local(question: str, chunks: list[dict], chat=_chat) -> Answer:
+    data = chat(_messages(question, chunks))
+    return _build(data["message"]["content"], chunks, data)
+
+
+def stream_local(
+    question: str, chunks: list[dict], chat_stream: Callable[[list[dict]], Iterator[dict]] = _chat_stream
+) -> Iterator[str | Answer]:
+    """Yields the answer text piece by piece as the model writes it, then the full Answer."""
+    parts: list[str] = []
+    last: dict = {}
+    for data in chat_stream(_messages(question, chunks)):
+        piece = data.get("message", {}).get("content", "")
+        if piece:
+            parts.append(piece)
+            yield piece
+        last = data
+    yield _build("".join(parts), chunks, last)
