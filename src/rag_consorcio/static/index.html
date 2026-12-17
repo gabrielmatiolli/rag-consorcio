@@ -163,7 +163,7 @@ function renderPassages() {
     }
     if (p.rerank_score !== null) badges.append(el("span", { class: "badge" }, `reranker: ${p.rerank_score.toFixed(2)}`));
 
-    const short = p.content.length > 240 ? p.content.slice(0, 240).replace(/\s+\S*$/, "") + "…" : p.content;
+    const short = p.content.length > 240 ? p.content.slice(0, 240).replace(/\s+\S*$/, "").replace(/[.,;:]+$/, "") + "…" : p.content;
     const text = el("div", { class: "ptext" }, short);
     const toggle = el("button", { class: "link", type: "button" }, "ver artigo completo");
     toggle.addEventListener("click", () => {

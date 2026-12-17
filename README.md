@@ -4,6 +4,10 @@ Question answering over Brazilian consortium rules (*consórcio*), with a citati
 
 It answers from two public norms: the Consortium Law (Lei nº 11.795/2008) and the Central Bank resolution that regulates consortium groups (Resolução BCB nº 285/2023). Ask *"Se eu desistir do consórcio, recebo o que paguei?"* and the answer comes back in plain Portuguese, each sentence tied to the article it came from.
 
+![The web page answering a question with qwen2.5:7b: the answer streams in, cites art. 7 of Resolução BCB 285/2023, and clicking the citation opens the article](docs/demo.gif)
+
+*Recorded on the local model (qwen2.5:7b, 4 GB GPU). The part where the model writes is shown 3× faster; the full answer took 23 s.*
+
 ## How it works
 
 ```
